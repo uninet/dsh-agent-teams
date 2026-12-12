@@ -140,6 +140,10 @@ export interface TeamTask {
     attempt?: number;
     /** Capability for the current claimed/in-progress attempt. Members must present it when updating. */
     attemptId?: string;
+    /** Immutable (attempt, assignee) history of every worker that held this task. */
+    attemptLog?: Array<{ attempt: number; assignee: string }>;
+    /** Workspace that produced this task's artifacts; verdicts bind to it, not the reviewer's cwd. */
+    completionWorkspace?: string;
     /** Opaque generation for a revocation/handoff that has not started its next attempt yet. */
     handoffId?: string;
     /** Previous activation retained until a handoff drain succeeds (retryable). */
